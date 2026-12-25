@@ -50,9 +50,15 @@ html.js .topo:not(.solido) .cta::selection {
 
 .solido .cta::selection,
 .botao.preto::selection,
+.plano-cta::selection,
 html:not(.js) .topo .cta::selection {
     background: var(--fundo);
     color: var(--texto)
+}
+
+.destaque .plano-cta::selection {
+    background: var(--texto);
+    color: var(--fundo)
 }
 
 ::-webkit-scrollbar {
@@ -156,8 +162,8 @@ main:focus {
     top: 0;
     left: 0;
     z-index: 999;
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     margin: -12px 0 0 -12px;
     border-radius: 50%;
     background: #fff;
@@ -388,6 +394,10 @@ html:not(.js) #hamburguer {
     animation-delay: .3s
 }
 
+.hero-texto>:nth-child(4) {
+    animation-delay: .45s
+}
+
 h1 {
     font-size: clamp(4rem, 17vw, 13rem);
     font-weight: 800;
@@ -398,7 +408,14 @@ h1 {
 .hero h2 {
     font-size: clamp(1.2rem, 3vw, 2rem);
     font-weight: 400;
-    margin: 12px 0 36px
+    margin: 12px 0 10px
+}
+
+.hero-sub {
+    max-width: 52ch;
+    margin: 0 auto 34px;
+    color: rgba(255, 255, 255, .88);
+    font-size: clamp(1rem, 1.7vw, 1.2rem)
 }
 
 .claro {
@@ -495,26 +512,148 @@ li p {
     background: var(--bloco)
 }
 
-.grade .plano {
+.solucoes-grade {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px
+}
+
+.solucoes-grade .plano {
+    grid-column: span 2
+}
+
+.solucoes-grade .plano:nth-last-child(-n+2) {
+    grid-column: span 3
+}
+
+.plano {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--linha);
     border-radius: 16px;
-    padding: 32px
+    padding: 28px
 }
 
-.plano strong {
-    display: block;
-    font-size: 1.8rem;
+.selo {
+    align-self: flex-start;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase
+}
+
+.plano h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 10px
+}
+
+.plano-valor {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--texto);
+    margin-bottom: 14px
+}
+
+.plano-valor strong {
+    font-size: 1.55rem;
+    font-weight: 800;
     letter-spacing: -.03em;
-    margin-bottom: 12px
+    line-height: 1.15
 }
 
-.grade .destaque {
+.plano-valor span {
+    color: var(--suave);
+    font-size: .85rem;
+    font-weight: 500
+}
+
+.plano-desc {
+    color: var(--suave);
+    font-size: .94rem
+}
+
+.plano-itens {
+    display: grid;
+    gap: 7px;
+    margin: 18px 0 24px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--linha);
+    list-style: none;
+    font-size: .89rem
+}
+
+.plano-itens li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px
+}
+
+.plano-itens li::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translateY(-2px)
+}
+
+.plano-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    text-align: center
+}
+
+.plano-cta {
+    padding: 11px 18px;
     background: var(--texto);
-    color: var(--fundo)
+    color: var(--fundo);
+    font-size: .9rem
 }
 
-.destaque p {
+.plano-pdf {
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.plano.destaque {
+    background: var(--texto);
+    color: var(--fundo);
+    border-color: var(--texto)
+}
+
+.plano.destaque :focus-visible {
+    outline-color: var(--fundo)
+}
+
+.plano.destaque .plano-valor {
     color: inherit
+}
+
+.plano.destaque .plano-valor span,
+.plano.destaque .plano-desc {
+    color: inherit;
+    opacity: .82
+}
+
+.plano.destaque .plano-itens {
+    border-top-color: rgba(127, 127, 127, .45)
+}
+
+.plano.destaque .plano-cta {
+    background: var(--fundo);
+    color: var(--texto)
 }
 
 footer {
@@ -748,6 +887,19 @@ footer small {
         grid-template-columns: 1fr
     }
 
+    .solucoes-grade {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .solucoes-grade .plano,
+    .solucoes-grade .plano:nth-last-child(-n+2) {
+        grid-column: auto
+    }
+
+    .solucoes-grade .plano:last-child {
+        grid-column: 1 / -1
+    }
+
     .secao {
         padding: 80px 24px
     }
@@ -774,6 +926,18 @@ footer small {
 
     .icone {
         width: 34px
+    }
+
+    .solucoes-grade {
+        grid-template-columns: 1fr
+    }
+
+    .solucoes-grade .plano:last-child {
+        grid-column: auto
+    }
+
+    .plano {
+        padding: 24px
     }
 }
 

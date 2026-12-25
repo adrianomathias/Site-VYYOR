@@ -1,6 +1,6 @@
 # VYYOR. — site institucional
 
-Site estático (HTML5, CSS3 e JavaScript puro) da VYYOR., pronto para publicar no GitHub Pages em `https://vyyor.com`.
+Site estático (HTML5, CSS3 e JavaScript puro) da VYYOR., empresa de soluções digitais para empresas e profissionais, publicado no GitHub Pages em `https://vyyor.com`.
 
 ## Estrutura
 
@@ -23,7 +23,8 @@ Site estático (HTML5, CSS3 e JavaScript puro) da VYYOR., pronto para publicar n
     └── vdo/main_video.mp4
 ```
 
-- `index.html`: página principal (hero com vídeo de fundo, seções, planos e rodapé).
+- `index.html`: página principal (hero com vídeo de fundo, seções de como funciona, recursos, diferenciais e soluções).
+- `assets/pdf/` (opcional): pasta para os PDFs comerciais dos planos. Os cards em `index.html` já têm links `Conhecer mais detalhes` com `hidden` apontando para `assets/pdf/plano-landing.pdf`, `plano-presence.pdf`, `plano-growth.pdf`, `plano-starter.pdf` e `plano-enterprise.pdf`; ao adicionar cada PDF, remova o atributo `hidden` do respectivo link.
 - `privacidade.html`: Política de Privacidade (modelo, revisar com profissional jurídico).
 - `404.html`: página de erro no mesmo visual. Usa caminhos a partir da raiz (`/css/...`), o que funciona em domínio próprio; se for publicado em subpasta do GitHub Pages, ajuste esses caminhos ou remova o `CNAME`.
 - `.nojekyll`: impede o processamento pelo Jekyll e publica os arquivos exatamente como estão.
