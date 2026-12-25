@@ -411,13 +411,6 @@ h1 {
     margin: 12px 0 10px
 }
 
-.hero-sub {
-    max-width: 52ch;
-    margin: 0 auto 34px;
-    color: rgba(255, 255, 255, .88);
-    font-size: clamp(1rem, 1.7vw, 1.2rem)
-}
-
 .claro {
     background: #fff;
     color: #000
@@ -505,7 +498,12 @@ li p {
     border: 1px solid var(--linha);
     border-radius: 99px;
     padding: 8px 16px;
-    font-size: .9rem
+    font-size: .9rem;
+    transition: all 0.5s;
+}
+
+.itens li:hover{
+    border-color: var(--foco);
 }
 
 .faixa {
