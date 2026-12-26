@@ -654,6 +654,11 @@ li p {
     color: var(--texto)
 }
 
+.aviso-secoes{
+    color: var(--suave);
+    margin-top: 10px;
+}
+
 footer {
     border-top: 1px solid var(--linha);
     padding: 56px 4vw 32px;
